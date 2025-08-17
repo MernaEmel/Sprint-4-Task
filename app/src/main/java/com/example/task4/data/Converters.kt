@@ -1,0 +1,31 @@
+package com.example.task4.data
+
+import androidx.room.TypeConverter
+import java.util.Date
+
+class Converters {
+
+
+
+    @TypeConverter
+    fun fromTimestamp(value: Long):Date?{
+        return value?.let{
+            Date(it)
+        }
+    }
+    @TypeConverter
+    fun datetoTimestaamp(date:Date?):Long?{
+        return date?.time
+    }
+
+
+    @TypeConverter
+    fun fromString(value: String?): List<String>? {
+        return value?.split(",")?.map { it.trim() }
+    }
+
+    @TypeConverter
+    fun listToString(list: List<String>?): String? {
+        return list?.joinToString(",")
+    }
+}
